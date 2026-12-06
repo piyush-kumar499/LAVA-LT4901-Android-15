@@ -111,5 +111,6 @@ fastboot reboot
 - First boot takes 2–10 minutes.
 - The “bootloader is unlocked” warning is normal.
 - Do not interrupt the first boot.
+- After the factory reset the image starts with `persist.sys.usb.config=adb` and `ro.adb.secure=0`, so `adb devices` should show the tablet as `device` without a new authorisation prompt.
 
 Then continue with [04-verify.md](04-verify.md).

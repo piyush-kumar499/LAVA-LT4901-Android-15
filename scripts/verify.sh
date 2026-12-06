@@ -71,8 +71,8 @@ enforce=$(sh_ getenforce)
 [ "$sdk" = "35" ] && pass "Android SDK is 35 (Android 15)" || warn "Android SDK is '$sdk', expected 35"
 [ "$release" = "15" ] && pass "Android release is 15" || warn "release is '$release', expected 15"
 [ "$crdroid" = "11.6" ] && pass "crDroid build is 11.6" || warn "crDroid build is '$crdroid', expected 11.6"
-[ "$boottype" = "userdebug" ] && pass "ro.build.type=userdebug" || warn "ro.build.type='$boottype'"
-[ "$debug" = "1" ] && pass "ro.debuggable=1 (base userdebug GSI; no su binary)" || warn "ro.debuggable='$debug'"
+[ "$boottype" = "user" ] && pass "ro.build.type=user" || warn "ro.build.type='$boottype'"
+[ "$debug" = "0" ] && pass "ro.debuggable=0 (no root by design)" || warn "ro.debuggable='$debug'"
 [ "$enforce" = "Enforcing" ] && pass "SELinux is Enforcing" || fail "SELinux is '$enforce', expected Enforcing"
 
 [ "$(sh_ getprop sys.boot_completed)" = "1" ] && pass "sys.boot_completed=1" || fail "sys.boot_completed is not 1"

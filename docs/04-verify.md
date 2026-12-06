@@ -91,7 +91,7 @@ VoLTE/VoWiFi support depends on the carrier and its provisioning. The image incl
 ## Optional
 
 - `adb shell getprop ro.boot.verifiedbootstate` — `green` is expected on the reference units.
-- `adb shell getprop ro.build.type` — `userdebug`.
-- `adb shell getprop ro.debuggable` — `1` (base GSI; no `su` binary is installed).
+- `adb shell getprop ro.build.type` — `user`.
+- `adb shell getprop ro.debuggable` — `0` (no root or `adb root`).
 
 If something fails, see [05-troubleshooting.md](05-troubleshooting.md).

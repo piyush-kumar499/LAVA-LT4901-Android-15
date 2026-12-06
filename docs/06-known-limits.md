@@ -38,7 +38,7 @@ This is a **Generic System Image (GSI)** running on a vendor Android 15 base. It
 
 - LAVA’s own “Halo”/MDM, virtual-RAM toggle, camera app and other stock extras are not present.
 - ManagedProvisioning is intentionally removed so the tablet cannot silently become managed by an MDM.
-- There is no `su` binary. The base GSI is `ro.build.type=userdebug` with `ro.debuggable=1`, so `adb root` may work; it is not required for any fix and can be left alone.
+- There is no root and no `adb root`; `ro.build.type=user`, `ro.debuggable=0`, `ro.secure=1`.
 - Only one accelerometer is exposed by the vendor; auto-rotate works, but some sensor-dependent apps may behave differently.
 
 ## Storage and encryption

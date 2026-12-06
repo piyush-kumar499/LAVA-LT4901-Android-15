@@ -1,6 +1,6 @@
 # 07 — What is in the image
 
-The image is a modified **crDroid 11.6 GSI** (`arm64-ab`, GApps, Android 15). Every change was made offline to the `system` partition, so no on-device root shell is needed to reproduce the setup.
+The image is a modified **crDroid 11.6 GSI** (`arm64-ab`, GApps, Android 15). Every change was made offline to the `system` partition, because the tablet runs as `ro.build.type=user` with `ro.debuggable=0` — there is no root and no `adb root`.
 
 ## Base
 
@@ -10,8 +10,8 @@ The image is a modified **crDroid 11.6 GSI** (`arm64-ab`, GApps, Android 15). Ev
 | Android | 15 (SDK 35) |
 | ABI | arm64-v8a + armeabi-v7a (`arm64-ab`) |
 | Variant | GApps |
-| Build type | `userdebug`, `release-keys`, `ro.secure=1` |
-| Root | no `su` binary; `adb root` may work because `ro.debuggable=1` |
+| Build type | `user` at runtime (`ro.build.type=user`, `ro.debuggable=0`, `ro.secure=1`) |
+| Root | none: no `su`, no `adb root`; `ro.adb.secure=0`, so adb connects without an authorisation prompt after a wipe |
 | Size | 3,730,255,872 bytes |
 | Partition | `system_<current-slot>` |
 

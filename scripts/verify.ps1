@@ -88,8 +88,8 @@ if ($hw -eq "mt8786") { Pass "hardware is mt8786" } else { Warn "hardware is '$h
 if ($sdk -eq "35") { Pass "Android SDK is 35 (Android 15)" } else { Warn "Android SDK is '$sdk', expected 35" }
 if ($release -eq "15") { Pass "Android release is 15" } else { Warn "release is '$release', expected 15" }
 if ($crdroid -eq "11.6") { Pass "crDroid build is 11.6" } else { Warn "crDroid build is '$crdroid', expected 11.6" }
-if ($bootType -eq "userdebug") { Pass "ro.build.type=userdebug" } else { Warn "ro.build.type='$bootType'" }
-if ($debug -eq "1") { Pass "ro.debuggable=1 (base userdebug GSI; no su binary)" } else { Warn "ro.debuggable='$debug'" }
+if ($bootType -eq "user") { Pass "ro.build.type=user" } else { Warn "ro.build.type='$bootType'" }
+if ($debug -eq "0") { Pass "ro.debuggable=0 (no root by design)" } else { Warn "ro.debuggable='$debug'" }
 if ($enforce -eq "Enforcing") { Pass "SELinux is Enforcing" } else { Fail "SELinux is '$enforce', expected Enforcing" }
 
 # --- boot / mounts -------------------------------------------------------
