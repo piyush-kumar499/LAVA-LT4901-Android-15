@@ -1,0 +1,81 @@
+# 07 — What is in the image
+
+The image is a modified **crDroid 11.6 GSI** (`arm64-ab`, GApps, Android 15). Every change was made offline to the `system` partition, so no on-device root shell is needed to reproduce the setup.
+
+## Base
+
+| Item | Value |
+|---|---|
+| ROM | crDroid 11.6 GSI (TrebleDroid-based) |
+| Android | 15 (SDK 35) |
+| ABI | arm64-v8a + armeabi-v7a (`arm64-ab`) |
+| Variant | GApps |
+| Build type | `userdebug`, `release-keys`, `ro.secure=1` |
+| Root | no `su` binary; `adb root` may work because `ro.debuggable=1` |
+| Size | 3,730,255,872 bytes |
+| Partition | `system_<current-slot>` |
+
+## Fixes applied
+
+### 1. Wired headset routes to the headset, not the speaker
+
+The MTK audio HAL was denied permission to read the jack state, so the policy never activated the wired-headphone output. One SELinux rule is appended to `/system/etc/selinux/plat_sepolicy.cil`:
+
+```
+(allow mtk_hal_audio sysfs (file (ioctl read getattr lock map open watch watch_reads)))
+```
+
+Media now routes to `AUDIO_DEVICE_OUT_WIRED_HEADPHONE` (`0x8`).
+
+### 2. zRAM restored to 4 GB
+
+The vendor default is about 2 GB. An init hook at the end of `/system/etc/init/hw/init.rc` sets up a 4 GB zRAM device on `zygote-start`:
+
+- `swapoff`, reset, `comp_algorithm lz4`, `disksize 4294967296`, `swapon_all /system/etc/fstab.zram`
+- `/system/etc/fstab.zram` is added with the `system_file` label.
+- Result: `SwapTotal: 4,194,300 kB`, `debug.zram.hook=1`, `debug.zram.stage=done`.
+
+### 3. No MDM / zero-touch enrolment
+
+- `ManagedProvisioning` and its generated RRO overlay are removed, so the tablet cannot silently become managed.
+- `/system/etc/hosts` blocks the zero-touch endpoints:
+
+  ```
+  0.0.0.0  zero-touch.googleapis.com
+  0.0.0.0  deviceprovisioning.googleapis.com
+  0.0.0.0  androidmanagement.googleapis.com
+  ```
+
+- `dpm list-owners` reports no owners.
+
+### 4. Bluetooth system audio HAL off (`sysbta`)
+
+`persist.bluetooth.system_audio_hal.enabled` is rewritten from `true` to a non-true value of the same length (`0000`) in `/system/build.prop`, which keeps the vendor A2DP provider working instead of the AIDL HAL. The verifier only requires that the value is not `true`.
+
+### 5. PHH IMS / VoLTE / VoWiFi stack for Android 15
+
+The base 11.6 GSI ships the floss-IMS overlay and the `vndk.rc` trigger but **not** the privileged IMS app, so IMS never attaches. The image adds the exact stack proven on 12.12:
+
+| Path | Purpose |
+|---|---|
+| `/system/priv-app/me.phh.ims/me.phh.ims.apk` | PHH IMS app (API 33 target, minSdk 32, no native libs) |
+| `/system/etc/permissions/privapp-permissions-me.phh.ims.xml` | privileged-permission whitelist |
+| `/system/bin/resetprop_phh` | property helper used by the boot hook |
+| `/system/etc/init/ims-permanent.rc` | sets the floss-IMS properties on boot |
+| `/system/product/overlay/treble-overlay-telephony-floss-ims.apk` | static RRO selecting `me.phh.ims` as the MMTEL package |
+
+Whether VoLTE/VoWiFi registers still depends on the carrier (see [06-known-limits.md](06-known-limits.md)).
+
+### 6. AVB tail neutralised
+
+Modifying the ext4 image invalidates the stock AVB hash tree/footer. The builder zeroes the stale tail so dm-verity does not reject the image and the tablet boots with SELinux **Enforcing**. The bootloader stays unlocked.
+
+## Not changed
+
+- `boot`, `vendor`, `vbmeta`, `preloader`, `super`, `dtbo` and the other slot are untouched.
+- No root, no `su`, no `adb root`.
+- No OTA support.
+
+## Rebuilding
+
+The builder lives in the private development tree (`scripts/build-hardened-11.6.sh`). End users do not need it; the release asset is the finished image.

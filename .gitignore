@@ -1,0 +1,7 @@
+# Downloaded image and temporary files
+image/
+*.img
+*.img.xz
+
+# Local logs
+*.log
