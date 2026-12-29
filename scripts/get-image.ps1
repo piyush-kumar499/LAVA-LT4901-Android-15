@@ -36,7 +36,7 @@ function Expected-Hash([string]$name) {
 function Download-File([string]$uri, [string]$outFile) {
     $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
     if ($curl) {
-        & $curl.Source -L --fail --retry 3 -o $outFile $uri
+        & $curl.Source -L --fail --retry 3 -sS -o $outFile $uri
         if ($LASTEXITCODE -eq 0 -and (Test-Path $outFile)) { return }
         if (Test-Path $outFile) { Remove-Item $outFile -Force }
     }
