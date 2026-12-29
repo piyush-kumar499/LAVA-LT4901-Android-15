@@ -137,6 +137,38 @@ foreach ($p in @("com.google.android.gms", "com.android.vending", "com.google.an
     if ($pkgs -match ("package:" + [regex]::Escape($p) + "\b")) { Pass "GApps: $p" } else { Fail "GApps missing: $p" }
 }
 
+# --- debloated apps removed ---------------------------------------------
+$removedApps = @(
+    "org.lineageos.audiofx", "org.lineageos.jelly", "com.android.calculator2",
+    "org.lineageos.etar", "com.android.camera2", "com.android.deskclock",
+    "com.android.contacts", "com.android.dialer", "com.android.gallery3d",
+    "org.lineageos.glimpse", "com.android.messaging", "org.lineageos.recorder",
+    "org.lineageos.twelve"
+)
+$stillPresent = @()
+foreach ($p in $removedApps) {
+    if ($pkgs -match ("package:" + [regex]::Escape($p) + "\b")) { $stillPresent += $p }
+}
+if ($stillPresent.Count -eq 0) {
+    Pass "all 13 debloated apps absent"
+} else {
+    Fail ("debloated apps still installed: " + ($stillPresent -join ", "))
+}
+
+# --- YouTube crash fix (patched framework.jar) ---------------------------
+$fwHash = (Sh "sha256sum /system/framework/framework.jar").Trim()
+if ($fwHash.StartsWith("161769d71d812f3bc0a9a31e0eb80c0c7f4df3068b5a0c69d381fe5124a691e5")) {
+    Pass "YouTube fix: framework.jar patched"
+} else {
+    Fail ("framework.jar sha256 is not the YouTube-fixed image: " + $fwHash)
+}
+$fsvHash = (Sh "sha256sum /system/framework/framework.jar.fsv_meta").Trim()
+if ($fsvHash.StartsWith("531ccaa6a33a47ae39e0c0a2e82a92f64b194331fec9e618f9333365bb3a349b")) {
+    Pass "YouTube fix: framework.jar.fsv_meta matches"
+} else {
+    Fail ("framework.jar.fsv_meta sha256 mismatch: " + $fsvHash)
+}
+
 # --- MDM / zero-touch ----------------------------------------------------
 $mp = (Sh "pm path com.android.managedprovisioning").Trim()
 if (-not $mp) { Pass "ManagedProvisioning is absent" } else { Fail "ManagedProvisioning is still installed" }

@@ -1,0 +1,38 @@
+fastboot.exe : Resizing 'system_b'                                OKAY [  0.005s]
+At line:1 char:228
++ ... ue'; $out = & $fb -s S91MP26IB014446 flash system_b $img 2>&1 | Out-S ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Resizing 'syste...OKAY [  0.005s]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Invalid sparse file format at header magic
+Sending sparse 'system_b' 1/14 (262112 KB)         OKAY [  6.995s]
+Writing 'system_b'                                 OKAY [  1.349s]
+Sending sparse 'system_b' 2/14 (262048 KB)         OKAY [  6.897s]
+Writing 'system_b'                                 OKAY [  1.450s]
+Sending sparse 'system_b' 3/14 (262076 KB)         OKAY [  6.639s]
+Writing 'system_b'                                 OKAY [  1.476s]
+Sending sparse 'system_b' 4/14 (261916 KB)         OKAY [  6.866s]
+Writing 'system_b'                                 OKAY [  1.421s]
+Sending sparse 'system_b' 5/14 (262140 KB)         OKAY [  6.473s]
+Writing 'system_b'                                 OKAY [  1.446s]
+Sending sparse 'system_b' 6/14 (261008 KB)         OKAY [  6.912s]
+Writing 'system_b'                                 OKAY [  1.900s]
+Sending sparse 'system_b' 7/14 (261965 KB)         OKAY [  6.782s]
+Writing 'system_b'                                 OKAY [  1.521s]
+Sending sparse 'system_b' 8/14 (262143 KB)         OKAY [  6.617s]
+Writing 'system_b'                                 OKAY [  2.286s]
+Sending sparse 'system_b' 9/14 (261450 KB)         OKAY [  6.770s]
+Writing 'system_b'                                 OKAY [  2.684s]
+Sending sparse 'system_b' 10/14 (253588 KB)        OKAY [  6.314s]
+Writing 'system_b'                                 OKAY [  1.373s]
+Sending sparse 'system_b' 11/14 (262096 KB)        OKAY [  6.800s]
+Writing 'system_b'                                 OKAY [  1.375s]
+Sending sparse 'system_b' 12/14 (261976 KB)        OKAY [  6.661s]
+Writing 'system_b'                                 OKAY [  1.378s]
+Sending sparse 'system_b' 13/14 (260114 KB)        OKAY [  6.616s]
+Writing 'system_b'                                 OKAY [  2.120s]
+Sending sparse 'system_b' 14/14 (148904 KB)        OKAY [  3.755s]
+Writing 'system_b'                                 OKAY [  1.388s]
+Finished. Total time: 141.742s
+

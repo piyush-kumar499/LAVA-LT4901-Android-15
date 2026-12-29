@@ -1,0 +1,67 @@
+2026-12-28 22:53:13 === MONITOR START duration=1800s poll=15s baseline_boot_id= ===
+2026-12-28 22:53:13 EVENT state -> device (t=0s)
+2026-12-28 22:53:13 sample t=0s state=device up=265s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 22:53:15 check5 t=0s top=[topResumedActivity=ActivityRecord{41228005 u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity t10}] policy=[Device Owner Type: -1]
+2026-12-28 22:53:45 sample t=32s state=device up=297s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 22:54:47 sample t=94s state=device up=359s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 22:54:48 EVENT MDM MARKER: 12-28 22:53:42.075 I/Enterprise( 3054): [ZeroTouchScheduler] Scheduling periodic run. [CONTEXT service_id=222 ]
+2026-12-28 22:54:48 EVENT MDM MARKER: 12-28 22:53:42.294 E/Enterprise( 3054): [ZeroTouchConfigRetrieval] Failed to retrieve config [CONTEXT service_id=222 ]
+2026-12-28 22:54:48 EVENT MDM MARKER: 12-28 22:53:42.294 E/Enterprise( 3054): 	at com.google.android.gms.enterprise.zerotouch.businesslogic.ZeroTouchGmsTaskChimeraService.a(:com.google.android.gms.policy_sidecar_aps_enterprise@251633811@251633805025.766871720.766871720:137)
+2026-12-28 22:54:48 EVENT MDM MARKER: 12-28 22:53:42.298 E/Enterprise( 3054): [ZeroTouchTask] Failed to retrieve zero-touch config, exiting. [CONTEXT service_id=222 ]
+2026-12-28 22:55:50 sample t=157s state=device up=422s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 22:55:51 check5 t=157s top=[topResumedActivity=ActivityRecord{125148743 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t6}] policy=[Device Owner Type: -1]
+2026-12-28 22:56:52 sample t=219s state=device up=484s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 22:57:54 sample t=280s state=device up=545s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 22:57:55 EVENT MDM MARKER: 12-28 22:57:17.189 I/Enterprise( 8596): [ZeroTouchScheduler] Scheduling periodic run. [CONTEXT service_id=222 ]
+2026-12-28 22:57:55 EVENT MDM MARKER: 12-28 22:57:19.697 E/Enterprise( 8596): [ZeroTouchConfigRetrieval] Failed to retrieve config [CONTEXT service_id=222 ]
+2026-12-28 22:57:55 EVENT MDM MARKER: 12-28 22:57:19.697 E/Enterprise( 8596): 	at com.google.android.gms.enterprise.zerotouch.businesslogic.ZeroTouchGmsTaskChimeraService.a(:com.google.android.gms.optional_enterprise@264934017@26.49.34 (100000-0):127)
+2026-12-28 22:57:55 EVENT MDM MARKER: 12-28 22:57:19.704 E/Enterprise( 8596): [ZeroTouchTask] Failed to retrieve zero-touch config, exiting. [CONTEXT service_id=222 ]
+2026-12-28 22:57:55 EVENT MDM MARKER: 12-28 22:57:21.816 I/Enterprise( 8596): [ZeroTouchScheduler] Scheduling periodic run. [CONTEXT service_id=222 ]
+2026-12-28 22:57:55 EVENT MDM MARKER: 12-28 22:57:27.009 E/Enterprise( 8596): [ZeroTouchConfigRetrieval] Failed to retrieve config [CONTEXT service_id=222 ]
+2026-12-28 22:57:55 EVENT MDM MARKER: 12-28 22:57:27.009 E/Enterprise( 8596): 	at com.google.android.gms.enterprise.zerotouch.businesslogic.ZeroTouchGmsTaskChimeraService.a(:com.google.android.gms.optional_enterprise@264934017@26.49.34 (100000-0):127)
+2026-12-28 22:57:55 EVENT MDM MARKER: 12-28 22:57:27.010 E/Enterprise( 8596): [ZeroTouchTask] Failed to retrieve zero-touch config, exiting. [CONTEXT service_id=222 ]
+2026-12-28 22:58:57 sample t=344s state=device up=609s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 22:59:44 sample t=391s state=device up=656s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:00:46 sample t=452s state=device up=717s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:00:47 check5 t=452s top=[] policy=[Device Owner Type: -1]
+2026-12-28 23:01:48 sample t=514s state=device up=779s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:01:48 EVENT MDM MARKER: 12-28 23:01:10.269 E/Enterprise( 8596): [ZeroTouchConfigRetrieval] Failed to retrieve config [CONTEXT service_id=222 ]
+2026-12-28 23:01:48 EVENT MDM MARKER: 12-28 23:01:10.269 E/Enterprise( 8596): 	at com.google.android.gms.enterprise.zerotouch.businesslogic.ZeroTouchGmsTaskChimeraService.a(:com.google.android.gms.optional_enterprise@264934017@26.49.34 (100000-0):127)
+2026-12-28 23:01:48 EVENT MDM MARKER: 12-28 23:01:10.271 E/Enterprise( 8596): [ZeroTouchTask] Failed to retrieve zero-touch config, exiting. [CONTEXT service_id=222 ]
+2026-12-28 23:02:49 sample t=576s state=device up=841s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:03:51 sample t=638s state=device up=903s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:04:52 sample t=699s state=device up=964s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:05:45 sample t=752s state=device up=1017s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:05:50 check5 t=752s top=[topResumedActivity=ActivityRecord{125148743 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t6}] policy=[Device Owner Type: -1]
+2026-12-28 23:06:51 sample t=818s state=device up=1083s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:06:52 EVENT MDM MARKER: 12-28 23:06:27.692 E/Enterprise( 8596): [ZeroTouchConfigRetrieval] Failed to retrieve config [CONTEXT service_id=222 ]
+2026-12-28 23:06:52 EVENT MDM MARKER: 12-28 23:06:27.692 E/Enterprise( 8596): 	at com.google.android.gms.enterprise.zerotouch.businesslogic.ZeroTouchGmsTaskChimeraService.a(:com.google.android.gms.optional_enterprise@264934017@26.49.34 (100000-0):127)
+2026-12-28 23:06:52 EVENT MDM MARKER: 12-28 23:06:27.693 E/Enterprise( 8596): [ZeroTouchTask] Failed to retrieve zero-touch config, exiting. [CONTEXT service_id=222 ]
+2026-12-28 23:07:52 sample t=879s state=device up=1144s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:08:54 sample t=941s state=device up=1206s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:09:56 sample t=1002s state=device up=1267s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:10:57 sample t=1064s state=device up=1329s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:10:58 check5 t=1064s top=[topResumedActivity=ActivityRecord{125148743 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t6}] policy=[Device Owner Type: -1]
+2026-12-28 23:11:44 sample t=1111s state=device up=1376s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:12:46 sample t=1173s state=device up=1438s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:12:47 EVENT MDM MARKER: 12-28 23:12:15.776 E/Enterprise( 8596): [ZeroTouchConfigRetrieval] Failed to retrieve config [CONTEXT service_id=222 ]
+2026-12-28 23:12:47 EVENT MDM MARKER: 12-28 23:12:15.776 E/Enterprise( 8596): 	at com.google.android.gms.enterprise.zerotouch.businesslogic.ZeroTouchGmsTaskChimeraService.a(:com.google.android.gms.optional_enterprise@264934017@26.49.34 (100000-0):127)
+2026-12-28 23:12:47 EVENT MDM MARKER: 12-28 23:12:15.778 E/Enterprise( 8596): [ZeroTouchTask] Failed to retrieve zero-touch config, exiting. [CONTEXT service_id=222 ]
+2026-12-28 23:13:47 sample t=1234s state=device up=1499s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:14:49 sample t=1296s state=device up=1561s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:15:51 sample t=1357s state=device up=1622s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:15:52 check5 t=1357s top=[topResumedActivity=ActivityRecord{134124494 u0 com.android.settings/.homepage.SettingsHomepageActivity t19}] policy=[Device Owner Type: -1]
+2026-12-28 23:16:52 sample t=1419s state=device up=1684s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:17:54 sample t=1481s state=device up=1746s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:18:56 sample t=1542s state=device up=1807s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:19:57 sample t=1604s state=device up=1869s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:19:59 EVENT MDM MARKER: 12-28 23:18:54.380 E/Enterprise( 8596): [ZeroTouchConfigRetrieval] Failed to retrieve config [CONTEXT service_id=222 ]
+2026-12-28 23:19:59 EVENT MDM MARKER: 12-28 23:18:54.380 E/Enterprise( 8596): 	at com.google.android.gms.enterprise.zerotouch.businesslogic.ZeroTouchGmsTaskChimeraService.a(:com.google.android.gms.optional_enterprise@264934017@26.49.34 (100000-0):127)
+2026-12-28 23:19:59 EVENT MDM MARKER: 12-28 23:18:54.382 E/Enterprise( 8596): [ZeroTouchTask] Failed to retrieve zero-touch config, exiting. [CONTEXT service_id=222 ]
+2026-12-28 23:20:44 sample t=1651s state=device up=1916s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:20:46 check5 t=1651s top=[] policy=[Device Owner Type: -1]
+2026-12-28 23:21:46 sample t=1713s state=device up=1978s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:22:48 sample t=1775s state=device up=2040s boot_completed=1 provisioned=1 setup_complete=1 caf=false sec=false floss=true perm=1 volte=1 sysbta= wifi= policy_owner_lines=1 boot_id=3b5c74e9-20e4-42c3-8d4d-3495f112b8a0
+2026-12-28 23:23:19 FINAL snapshot: Mon Dec 28 23:23:15 IST 2026 |  23:23:15 up 34 min,  0 users,  load average: 14.59, 13.97, 13.07 | 3b5c74e9-20e4-42c3-8d4d-3495f112b8a0 | 1 | 1 | 1 | 822ff96c398a3e51e4bd31d8950564a6d9b9b6381e9125007e2f382cffe560c4  /system/etc/hosts | d942fab8d2df13af5dc2ffcd34c779675834404695504c5e081fb5bb190152dd  /system/etc/init/ims-permanent.rc
+2026-12-28 23:23:22 SUMMARY duration=1800s new_crash_markers=0 new_mdm_markers=24 reboots_detected=0 max_uptime=2040s current_logcat_crash_lines=0 current_logcat_mdm_lines=3 final_state_lines=List of devices attached / S91MP26IB014446	device /  / 
+2026-12-28 23:23:22 === MONITOR END ===

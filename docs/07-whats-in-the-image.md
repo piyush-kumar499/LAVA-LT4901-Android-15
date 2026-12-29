@@ -1,6 +1,6 @@
-# 07 — What is in the image
+# 07 - What is in the image
 
-The image is a modified **crDroid 11.6 GSI** (`arm64-ab`, GApps, Android 15). Every change was made offline to the `system` partition, because the tablet runs as `ro.build.type=user` with `ro.debuggable=0` — there is no root and no `adb root`.
+The image is a modified **crDroid 11.6 GSI** (`arm64-ab`, GApps, Android 15). Every change was made offline to the `system` partition, because the tablet runs as `ro.build.type=user` with `ro.debuggable=0` - there is no root and no `adb root`.
 
 ## Base
 
@@ -47,6 +47,7 @@ The vendor default is about 2 GB. An init hook at the end of `/system/etc/init/h
   ```
 
 - `dpm list-owners` reports no owners.
+- Google Play Services cannot auto-provision or factory-reset the tablet through zero-touch: the endpoints are blocked by `hosts` and ManagedProvisioning is absent. (Background `Enterprise` zero-touch attempts may still appear in logcat as failed lookups.)
 
 ### 4. Bluetooth system audio HAL off (`sysbta`)
 
@@ -70,6 +71,31 @@ Whether VoLTE/VoWiFi registers still depends on the carrier (see [06-known-limit
 
 Modifying the ext4 image invalidates the stock AVB hash tree/footer. The builder zeroes the stale tail so dm-verity does not reject the image and the tablet boots with SELinux **Enforcing**. The bootloader stays unlocked.
 
+### 7. Debloated image (no AOSP/Lineage pre-installed apps) - current release
+
+The current release image deletes 13 pre-installed app folders from the system image (AudioFX,
+Browser, Calculator, Calendar, Camera, Clock, Contacts, Phone/Dialer, Gallery2, Glimpse, Messaging,
+Recorder, Music) so they stay gone after a factory reset and after flashing. IMS (`me.phh.ims`),
+Files, providers, GMS/Play Store and all fixes above are kept. Google replacements are installed
+manually from the Play Store after setup. Details, hash and verification:
+[08-debloated-image.md](08-debloated-image.md).
+
+### 8. YouTube crash fix (framework patch) - current release
+
+A buggy `MediaMetadata$Builder.scaleBitmap` in the system `framework.jar` recycled the caller's
+source bitmap, so YouTube crashed with `cannot use a recycled source in createBitmap` when the same
+artwork was used under two metadata keys. One `Bitmap.recycle()` call in `classes2.dex` is replaced
+with NOPs, the DEX/ZIP checksums and `.fsv_meta` are updated, and only those two system files change
+(8 4 KiB blocks). YouTube 21.51.370 played a 4K video for over 2 minutes with zero crashes.
+Details and evidence: [09-youtube-fix.md](09-youtube-fix.md).
+
+### Release asset
+
+The current release asset is `crDroid-11.6-LT4901-hardened-debloated.img.xz` (release
+`v11.6-hardened-debloated`). It contains all of the changes above (items 1-8). The original release
+(`v11.6-hardened`, `crDroid-11.6-LT4901-hardened.img.xz`) is kept unchanged for reference and lacks
+the debloat and YouTube fix.
+
 ## Not changed
 
 - `boot`, `vendor`, `vbmeta`, `preloader`, `super`, `dtbo` and the other slot are untouched.
@@ -78,4 +104,7 @@ Modifying the ext4 image invalidates the stock AVB hash tree/footer. The builder
 
 ## Rebuilding
 
-The builder lives in the private development tree (`scripts/build-hardened-11.6.sh`). End users do not need it; the release asset is the finished image.
+The base image builder lives in the private development tree (`scripts/build-hardened-11.6.sh`).
+End users do not need it; the release asset is the finished image. The YouTube framework patch is
+reproducible with `diagnostics/youtube-fix/patch_framework_yt.py`, and the debloat verification is
+reproducible with `diagnostics/verify_debloat.py`.

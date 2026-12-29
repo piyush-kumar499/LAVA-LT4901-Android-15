@@ -72,7 +72,7 @@ adb shell getprop debug.zram.hook             # 1
 adb shell getprop debug.zram.stage            # done
 ```
 
-If the values are missing, the tablet is running an older image. Flash the current `crDroid-11.6-LT4901-hardened.img`.
+If the values are missing, the tablet is running an older image. Flash the current `crDroid-11.6-LT4901-hardened-debloated.img`.
 
 ## Wired headset still plays through the speaker
 

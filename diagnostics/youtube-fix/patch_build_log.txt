@@ -1,0 +1,24 @@
+=== dump originals from image ===
+framework.jar: 42166005 b9bee7d366bbe305beef0f9de28349d56373e648b10b6b66116db7ae18381e22
+framework.jar.fsv_meta: 339968 eda8d67456a6851f862a897ec9728d0a40acf5a724cb28d8453def740e57035f
+=== verify fsv_meta generator against stock sidecar ===
+stock fsv_meta rebuilt byte-for-byte: OK; levels [10295, 81, 1] root 6fc879a0ffb094b5a7a317098c82f758ae80d0818482a424691e75d4387153b5
+=== patch framework.jar ===
+target dex bytes before: 6e 10 45 01 05 00 6e 10 45 01 04 00 11 00
+classes2.dex: lh=9314180 data_start=9314224 crc=fc553752 -> 759ac293
+classes2.dex: adler32=fdde55f0 -> 67cb5577
+classes2.dex: sha1=b71333e191551993edd592b5f9137038b09ddd40 -> a7cae2b135301e9ebb7afb07d79667c6b7f9053b
+patched dex bytes after:  6e 10 45 01 05 00 00 00 00 00 00 00 11 00
+patched jar size: 42166005 sha256: 161769d71d812f3bc0a9a31e0eb80c0c7f4df3068b5a0c69d381fe5124a691e5
+zip test: OK; changed entries only: ['classes2.dex']
+=== rebuild fsv_meta for patched jar ===
+patched fsv_meta: 339968 531ccaa6a33a47ae39e0c0a2e82a92f64b194331fec9e618f9333365bb3a349b
+root hash: 6fc879a0ffb094b5a7a317098c82f758ae80d0818482a424691e75d4387153b5 -> 2359f3ccf816790b0fc3262cada568d5dd02a8dc30d247c8c6f40cf4b32a61e3
+=== map blocks in image ===
+framework.jar blocks: 10295 first 147028 last 157322 contiguous True
+fsv_meta blocks: 83 first 157323 last 157405 contiguous True
+=== write patched files into image blocks (same size; metadata untouched) ===
+=== re-dump from patched image and verify ===
+redumped framework.jar sha256: 161769d71d812f3bc0a9a31e0eb80c0c7f4df3068b5a0c69d381fe5124a691e5
+redumped fsv_meta sha256: 531ccaa6a33a47ae39e0c0a2e82a92f64b194331fec9e618f9333365bb3a349b
+ALL IN-IMAGE CHECKS PASSED

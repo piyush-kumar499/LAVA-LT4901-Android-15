@@ -2,7 +2,7 @@
 # flash.sh - flash the hardened crDroid 11.6 (Android 15) image to a LAVA LT4901.
 #
 # Usage:
-#   bash scripts/flash.sh image/crDroid-11.6-LT4901-hardened.img --yes
+#   bash scripts/flash.sh image/crDroid-11.6-LT4901-hardened-debloated.img --yes
 #
 # Options:
 #   --image <path>    image to flash (or pass it as the first argument)
@@ -38,7 +38,7 @@ ok() { printf '  [OK] %s\n' "$*"; }
 warn() { printf '  [WARN] %s\n' "$*"; }
 die() { printf '  [FAIL] %s\n' "$*" >&2; exit 1; }
 
-[ -n "$IMAGE" ] || die "no image. Usage: bash scripts/flash.sh image/crDroid-11.6-LT4901-hardened.img --yes"
+[ -n "$IMAGE" ] || die "no image. Usage: bash scripts/flash.sh image/crDroid-11.6-LT4901-hardened-debloated.img --yes"
 [ -f "$IMAGE" ] || die "image not found: $IMAGE"
 command -v adb >/dev/null 2>&1 || die "adb not found. Install platform-tools."
 command -v fastboot >/dev/null 2>&1 || die "fastboot not found. Install platform-tools."

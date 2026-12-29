@@ -4,7 +4,8 @@
 # Usage:
 #   bash scripts/get-image.sh
 #
-# Result: image/crDroid-11.6-LT4901-hardened.img
+# Result: image/crDroid-11.6-LT4901-hardened-debloated.img
+# (debloated + YouTube fix + all earlier hardening fixes)
 
 set -eu
 
@@ -12,7 +13,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 DEST="$ROOT/image"
 mkdir -p "$DEST"
 
-ASSET="crDroid-11.6-LT4901-hardened.img.xz"
+ASSET="crDroid-11.6-LT4901-hardened-debloated.img.xz"
 URL="https://github.com/piyush-kumar499/LAVA-LT4901-Android-15/releases/latest/download/$ASSET"
 XZ="$DEST/$ASSET"
 IMG="$DEST/${ASSET%.xz}"

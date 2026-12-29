@@ -8,7 +8,7 @@ You are my Android flashing assistant. I know nothing about Android, adb, fastbo
 
 **Repository:** https://github.com/piyush-kumar499/LAVA-LT4901-Android-15
 
-**Goal:** install the hardened **crDroid 11.6 (Android 15, arm64-ab, GApps)** image on my **LAVA LT4901** tablet, with all known fixes already included, and leave it booting, verified and ready to use.
+**Goal:** install the hardened, debloated **crDroid 11.6 (Android 15, arm64-ab, GApps)** image on my **LAVA LT4901** tablet, with all known fixes already included (the 13 clean-app removals, YouTube crash fix, Play Services zero-touch/MDM block and every earlier hardening fix), and leave it booting, verified and ready to use.
 
 Work autonomously. Do not stop after a single step; continue until the tablet is flashed, booted and verified. Explain each step in simple words. If something fails, diagnose it, try the documented fix once, and if it still fails stop and show me the exact error and log.
 
@@ -64,11 +64,13 @@ Verify: `adb version` and `fastboot --version` must both work.
 
 Download the latest release asset:
 
-`https://github.com/piyush-kumar499/LAVA-LT4901-Android-15/releases/latest/download/crDroid-11.6-LT4901-hardened.img.xz`
+`https://github.com/piyush-kumar499/LAVA-LT4901-Android-15/releases/latest/download/crDroid-11.6-LT4901-hardened-debloated.img.xz`
 
-Save it as `image/crDroid-11.6-LT4901-hardened.img.xz` inside the repository. Verify it against the `crDroid-11.6-LT4901-hardened.img.xz` line in `CHECKSUMS.sha256` (SHA-256). If the hash does not match, delete it, download again, and stop if it still fails.
+Save it as `image/crDroid-11.6-LT4901-hardened-debloated.img.xz` inside the repository. Verify it against the `crDroid-11.6-LT4901-hardened-debloated.img.xz` line in `CHECKSUMS.sha256` (SHA-256). If the hash does not match, delete it, download again, and stop if it still fails.
 
-Decompress it to `image/crDroid-11.6-LT4901-hardened.img` (macOS/Linux: `xz -dk`; Windows: `tar -xf` or `7z x`). Verify the decompressed file is exactly **3,730,255,872 bytes** and matches its SHA-256 line in `CHECKSUMS.sha256`.
+Decompress it to `image/crDroid-11.6-LT4901-hardened-debloated.img` (macOS/Linux: `xz -dk`; Windows: `tar -xf` or `7z x`). Verify the decompressed file is exactly **3,730,255,872 bytes** and matches its SHA-256 line in `CHECKSUMS.sha256`.
+
+The `-debloated` image is the current release: it already contains the 13 removed AOSP/Lineage apps, the YouTube crash fix and all earlier hardening fixes. Do not use the older `crDroid-11.6-LT4901-hardened.img`. You may also run `scripts/get-image.ps1` (Windows) or `scripts/get-image.sh` (macOS/Linux) to download, verify and decompress automatically.
 
 ## 4. Prepare the tablet
 
@@ -115,13 +117,13 @@ From the repository directory, run the provided script. Pass `-Yes` / `--yes` on
 **Windows**
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\flash.ps1 -Image .\image\crDroid-11.6-LT4901-hardened.img -Yes
+powershell -ExecutionPolicy Bypass -File .\scripts\flash.ps1 -Image .\image\crDroid-11.6-LT4901-hardened-debloated.img -Yes
 ```
 
 **macOS / Linux**
 
 ```bash
-bash scripts/flash.sh image/crDroid-11.6-LT4901-hardened.img --yes
+bash scripts/flash.sh image/crDroid-11.6-LT4901-hardened-debloated.img --yes
 ```
 
 The script checks the model and battery, reboots to fastbootd, reads the current slot, resizes `system_<slot>` to the image size, flashes **only** `system_<slot>`, erases user data, formats `metadata` as **f2fs**, reboots, waits for Android, and installs Open Camera. It must never touch `boot`, `vendor`, `vbmeta`, `preloader`, `super`, or the other slot.
@@ -156,6 +158,8 @@ If the package name differs, read it from the APK and grant the camera permissio
 
 Guide me through the on-tablet Setup Wizard: connect Wi‑Fi, sign in to my Google account **on the tablet** (never type my password into the chat), set a screen lock if I want one, and restore apps/data if I have a backup. Do not attempt to bypass the Setup Wizard.
 
+After Setup Wizard, help me install the Google replacements from the Play Store if I want them: Google Phone, Contacts, Messages, Chrome, Calendar, Clock, Photos, etc. The removed AOSP/Lineage apps are already gone from the system image and must not be restored.
+
 ## 10. Verify everything and report
 
 Run `scripts/verify.ps1` (Windows) or `scripts/verify.sh` (macOS/Linux), and also check manually:
@@ -167,6 +171,8 @@ Run `scripts/verify.ps1` (Windows) or `scripts/verify.sh` (macOS/Linux), and als
 - `pm list packages net.sourceforge.opencamera` lists Open Camera.
 - IMS: `getprop persist.sys.phh.ims.permanent` is `1`, `getprop persist.dbg.volte_avail_ovr` is `1`. If a SIM is inserted, check **Settings → Network → Calls & SMS → Wi‑Fi calling** and try a call. VoLTE/VoWiFi availability depends on the carrier.
 - Wi‑Fi, Bluetooth, cameras, sound and the Play Store open normally.
+- The 13 debloated packages are absent, and `/system/framework/framework.jar` matches the patched SHA-256 (the verify script checks both, along with the debloat list).
+- YouTube opens, plays a video for at least 60 seconds, and `logcat -d -b crash` shows no `IllegalArgumentException: cannot use a recycled source` and no `FATAL EXCEPTION` for YouTube.
 
 Give me a short PASS/FAIL table, the slot, the build version, and the exact command to re-run verification later. If anything fails, include the relevant `adb`/`fastboot` output and logcat lines.
 

@@ -1,0 +1,36 @@
+=== LAVA LT4901 : crDroid 11.6 hardened verification ===
+  adb: C:\Users\piyus\AppData\Local\Android\Sdk\platform-tools\adb.exe
+  device: S91MP26IB014446
+  [PASS] adb device connected
+  [PASS] model is LT4901
+  [PASS] hardware is mt8786
+  [PASS] Android SDK is 35 (Android 15)
+  [PASS] Android release is 15
+  [PASS] crDroid build is 11.6
+  [PASS] ro.build.type=user
+  [PASS] ro.debuggable=0 (no root by design)
+  [PASS] SELinux is Enforcing
+  [PASS] sys.boot_completed=1
+  [PASS] boot slot _b
+  [PASS] /metadata is f2fs
+  [PASS] /data is f2fs
+  [PASS] zRAM SwapTotal is 4194300 kB (~4 GB)
+  [PASS] debug.zram.hook=1
+  [PASS] debug.zram.stage=done
+  [PASS] wired-headset SELinux rule present
+  [PASS] GApps: com.google.android.gms
+  [PASS] GApps: com.android.vending
+  [PASS] GApps: com.google.android.gsf
+  [PASS] ManagedProvisioning is absent
+  [PASS] no device owner (no MDM)
+  [PASS] no MDM/Halo packages
+  [PASS] zero-touch hosts blocked
+  [PASS] sysbta is off ('')
+  [PASS] me.phh.ims installed
+  [PASS] resetprop_phh present
+  [PASS] persist.sys.phh.ims.permanent=1
+  [PASS] persist.dbg.volte_avail_ovr=1
+  [PASS] Open Camera installed
+
+RESULT: PASS (0 warning(s))
+Next: check the headset, camera flash and (with a SIM) a test call by hand, per docs/04-verify.md.

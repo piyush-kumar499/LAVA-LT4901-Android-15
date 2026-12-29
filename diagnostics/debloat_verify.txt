@@ -1,0 +1,42 @@
+loading old image tree ...
+old paths: 9234
+loading new image tree ...
+new paths: 9147
+
+removed paths: 87 (expected 87)
+removed == expected: True
+added paths: 0 []
+common paths checked: 9147, modified: 0
+
+keep checks:
+  PRESENT /system/priv-app/me.phh.ims (ino 4850)
+  PRESENT /system/priv-app/TrebleApp (ino 3633)
+  PRESENT /system/priv-app/DocumentsUI (ino 3459)
+  PRESENT /system/priv-app/ContactsProvider (ino 3439)
+  PRESENT /system/product/priv-app/GmsCore (ino 5459)
+  PRESENT /system/product/priv-app/ImsServiceEntitlement (ino 5465)
+  PRESENT /system/product/app/GoogleContactsSyncAdapter (ino 3710)
+  PRESENT /system/system_ext/priv-app/Launcher3QuickStep (ino 7922)
+  PRESENT /system/system_ext/priv-app/SetupWizard (ino 7976)
+  PRESENT /system/system_ext/priv-app/LineageSetupWizard (ino 7940)
+target checks:
+  gone /system/system_ext/priv-app/AudioFX
+  gone /system/product/app/Jelly
+  gone /system/product/app/ExactCalculator
+  gone /system/product/app/Etar
+  gone /system/product/app/Camera2
+  gone /system/product/app/DeskClock
+  gone /system/product/priv-app/Contacts
+  gone /system/product/priv-app/Dialer
+  gone /system/product/app/Gallery2
+  gone /system/product/app/Glimpse
+  gone /system/product/app/messaging
+  gone /system/product/app/Recorder
+  gone /system/product/app/Twelve
+  /system/etc/hosts size=582 sha256=822ff96c398a3e51e4bd31d8950564a6d9b9b6381e9125007e2f382cffe560c4 match=True
+  /system/etc/init/ims-permanent.rc size=4763 sha256=d942fab8d2df13af5dc2ffcd34c779675834404695504c5e081fb5bb190152dd match=True
+
+raw block diff ...
+differing 4KiB blocks: 71  first=0x0 last=0xb8022000
+old size=3730255872 new size=3730255872
+done in 14.7s

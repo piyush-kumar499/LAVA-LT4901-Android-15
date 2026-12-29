@@ -1,0 +1,175 @@
+debugfs 1.47.0 (5-Feb-2023)
+debugfs: rm /system/system_ext/priv-app/AudioFX/AudioFX.apk
+
+debugfs: rm /system/system_ext/priv-app/AudioFX/oat/arm64/AudioFX.odex
+
+debugfs: rm /system/system_ext/priv-app/AudioFX/oat/arm64/AudioFX.vdex
+
+debugfs: rmdir /system/system_ext/priv-app/AudioFX/oat/arm64
+
+debugfs: rmdir /system/system_ext/priv-app/AudioFX/oat
+
+debugfs: rmdir /system/system_ext/priv-app/AudioFX
+
+debugfs: rm /system/product/app/Jelly/Jelly.apk
+
+debugfs: rm /system/product/app/Jelly/oat/arm64/Jelly.odex
+
+debugfs: rm /system/product/app/Jelly/oat/arm64/Jelly.vdex
+
+debugfs: rmdir /system/product/app/Jelly/oat/arm64
+
+debugfs: rmdir /system/product/app/Jelly/oat
+
+debugfs: rmdir /system/product/app/Jelly
+
+debugfs: rm /system/product/app/ExactCalculator/ExactCalculator.apk
+
+debugfs: rm /system/product/app/ExactCalculator/oat/arm64/ExactCalculator.odex
+
+debugfs: rm /system/product/app/ExactCalculator/oat/arm64/ExactCalculator.vdex
+
+debugfs: rmdir /system/product/app/ExactCalculator/oat/arm64
+
+debugfs: rmdir /system/product/app/ExactCalculator/oat
+
+debugfs: rmdir /system/product/app/ExactCalculator
+
+debugfs: rm /system/product/app/Etar/Etar.apk
+
+debugfs: rm /system/product/app/Etar/oat/arm64/Etar.odex
+
+debugfs: rm /system/product/app/Etar/oat/arm64/Etar.vdex
+
+debugfs: rmdir /system/product/app/Etar/oat/arm64
+
+debugfs: rmdir /system/product/app/Etar/oat
+
+debugfs: rmdir /system/product/app/Etar
+
+debugfs: rm /system/product/app/Camera2/Camera2.apk
+
+debugfs: rm /system/product/app/Camera2/lib/arm64/libjni_jpegutil.so
+
+debugfs: rm /system/product/app/Camera2/lib/arm64/libjni_tinyplanet.so
+
+debugfs: rmdir /system/product/app/Camera2/lib/arm64
+
+debugfs: rmdir /system/product/app/Camera2/lib
+
+debugfs: rm /system/product/app/Camera2/oat/arm64/Camera2.odex
+
+debugfs: rm /system/product/app/Camera2/oat/arm64/Camera2.vdex
+
+debugfs: rmdir /system/product/app/Camera2/oat/arm64
+
+debugfs: rmdir /system/product/app/Camera2/oat
+
+debugfs: rmdir /system/product/app/Camera2
+
+debugfs: rm /system/product/app/DeskClock/DeskClock.apk
+
+debugfs: rm /system/product/app/DeskClock/oat/arm64/DeskClock.odex
+
+debugfs: rm /system/product/app/DeskClock/oat/arm64/DeskClock.vdex
+
+debugfs: rmdir /system/product/app/DeskClock/oat/arm64
+
+debugfs: rmdir /system/product/app/DeskClock/oat
+
+debugfs: rmdir /system/product/app/DeskClock
+
+debugfs: rm /system/product/priv-app/Contacts/Contacts.apk
+
+debugfs: rm /system/product/priv-app/Contacts/oat/arm64/Contacts.odex
+
+debugfs: rm /system/product/priv-app/Contacts/oat/arm64/Contacts.vdex
+
+debugfs: rmdir /system/product/priv-app/Contacts/oat/arm64
+
+debugfs: rmdir /system/product/priv-app/Contacts/oat
+
+debugfs: rmdir /system/product/priv-app/Contacts
+
+debugfs: rm /system/product/priv-app/Dialer/Dialer.apk
+
+debugfs: rm /system/product/priv-app/Dialer/oat/arm64/Dialer.odex
+
+debugfs: rm /system/product/priv-app/Dialer/oat/arm64/Dialer.vdex
+
+debugfs: rmdir /system/product/priv-app/Dialer/oat/arm64
+
+debugfs: rmdir /system/product/priv-app/Dialer/oat
+
+debugfs: rmdir /system/product/priv-app/Dialer
+
+debugfs: rm /system/product/app/Gallery2/Gallery2.apk
+
+debugfs: rm /system/product/app/Gallery2/lib/arm64/libjni_eglfence.so
+
+debugfs: rm /system/product/app/Gallery2/lib/arm64/libjni_filtershow_filters.so
+
+debugfs: rm /system/product/app/Gallery2/lib/arm64/libjni_jpegstream.so
+
+debugfs: rmdir /system/product/app/Gallery2/lib/arm64
+
+debugfs: rmdir /system/product/app/Gallery2/lib
+
+debugfs: rm /system/product/app/Gallery2/oat/arm64/Gallery2.odex
+
+debugfs: rm /system/product/app/Gallery2/oat/arm64/Gallery2.vdex
+
+debugfs: rmdir /system/product/app/Gallery2/oat/arm64
+
+debugfs: rmdir /system/product/app/Gallery2/oat
+
+debugfs: rmdir /system/product/app/Gallery2
+
+debugfs: rm /system/product/app/Glimpse/Glimpse.apk
+
+debugfs: rm /system/product/app/Glimpse/oat/arm64/Glimpse.odex
+
+debugfs: rm /system/product/app/Glimpse/oat/arm64/Glimpse.vdex
+
+debugfs: rmdir /system/product/app/Glimpse/oat/arm64
+
+debugfs: rmdir /system/product/app/Glimpse/oat
+
+debugfs: rmdir /system/product/app/Glimpse
+
+debugfs: rm /system/product/app/messaging/messaging.apk
+
+debugfs: rm /system/product/app/messaging/oat/arm64/messaging.odex
+
+debugfs: rm /system/product/app/messaging/oat/arm64/messaging.vdex
+
+debugfs: rmdir /system/product/app/messaging/oat/arm64
+
+debugfs: rmdir /system/product/app/messaging/oat
+
+debugfs: rmdir /system/product/app/messaging
+
+debugfs: rm /system/product/app/Recorder/Recorder.apk
+
+debugfs: rm /system/product/app/Recorder/oat/arm64/Recorder.odex
+
+debugfs: rm /system/product/app/Recorder/oat/arm64/Recorder.vdex
+
+debugfs: rmdir /system/product/app/Recorder/oat/arm64
+
+debugfs: rmdir /system/product/app/Recorder/oat
+
+debugfs: rmdir /system/product/app/Recorder
+
+debugfs: rm /system/product/app/Twelve/Twelve.apk
+
+debugfs: rm /system/product/app/Twelve/oat/arm64/Twelve.odex
+
+debugfs: rm /system/product/app/Twelve/oat/arm64/Twelve.vdex
+
+debugfs: rmdir /system/product/app/Twelve/oat/arm64
+
+debugfs: rmdir /system/product/app/Twelve/oat
+
+debugfs: rmdir /system/product/app/Twelve
+

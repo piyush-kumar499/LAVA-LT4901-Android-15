@@ -111,6 +111,20 @@ for p in com.google.android.gms com.android.vending com.google.android.gsf; do
     printf '%s\n' "$pkgs" | grep -qx "package:$p" && pass "GApps: $p" || fail "GApps missing: $p"
 done
 
+removed_apps="org.lineageos.audiofx org.lineageos.jelly com.android.calculator2 org.lineageos.etar com.android.camera2 com.android.deskclock com.android.contacts com.android.dialer com.android.gallery3d org.lineageos.glimpse com.android.messaging org.lineageos.recorder org.lineageos.twelve"
+still=""
+for p in $removed_apps; do
+    printf '%s\n' "$pkgs" | grep -Fqx "package:$p" && still="$still $p"
+done
+[ -z "$still" ] && pass "all 13 debloated apps absent" || fail "debloated apps still installed:$still"
+
+fw=$(sh_ sha256sum /system/framework/framework.jar | awk '{print $1}')
+[ "$fw" = "161769d71d812f3bc0a9a31e0eb80c0c7f4df3068b5a0c69d381fe5124a691e5" ] \
+    && pass "YouTube fix: framework.jar patched" || fail "framework.jar sha256 is '$fw', expected the YouTube-fixed image"
+fsv=$(sh_ sha256sum /system/framework/framework.jar.fsv_meta | awk '{print $1}')
+[ "$fsv" = "531ccaa6a33a47ae39e0c0a2e82a92f64b194331fec9e618f9333365bb3a349b" ] \
+    && pass "YouTube fix: framework.jar.fsv_meta matches" || fail "framework.jar.fsv_meta sha256 is '$fsv'"
+
 [ -z "$(sh_ pm path com.android.managedprovisioning)" ] && pass "ManagedProvisioning is absent" || fail "ManagedProvisioning is still installed"
 owners=$(sh_ dpm list-owners | grep -vE '^$|[Nn]o (device )?owners?')
 [ -z "$owners" ] && pass "no device owner (no MDM)" || fail "device owner present: $owners"

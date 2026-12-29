@@ -1,7 +1,7 @@
 # flash.ps1 - flash the hardened crDroid 11.6 (Android 15) image to a LAVA LT4901.
 #
 # Usage:
-#   powershell -ExecutionPolicy Bypass -File .\scripts\flash.ps1 -Image .\image\crDroid-11.6-LT4901-hardened.img -Yes
+#   powershell -ExecutionPolicy Bypass -File .\scripts\flash.ps1 -Image .\image\crDroid-11.6-LT4901-hardened-debloated.img -Yes
 #
 # Options:
 #   -Image <path>   image file to flash (required)

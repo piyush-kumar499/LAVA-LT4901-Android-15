@@ -3,7 +3,8 @@
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File .\scripts\get-image.ps1
 #
-# Result: image\crDroid-11.6-LT4901-hardened.img
+# Result: image\crDroid-11.6-LT4901-hardened-debloated.img
+# (debloated + YouTube fix + all earlier hardening fixes)
 
 [CmdletBinding()]
 param(
@@ -15,7 +16,7 @@ $root = Split-Path -Parent $PSScriptRoot
 if (-not $Destination) { $Destination = Join-Path $root "image" }
 New-Item -ItemType Directory -Force -Path $Destination | Out-Null
 
-$assetName = "crDroid-11.6-LT4901-hardened.img.xz"
+$assetName = "crDroid-11.6-LT4901-hardened-debloated.img.xz"
 $url = "https://github.com/piyush-kumar499/LAVA-LT4901-Android-15/releases/latest/download/$assetName"
 $xzPath = Join-Path $Destination $assetName
 $imgPath = Join-Path $Destination ($assetName -replace '\.xz$', '')
@@ -32,21 +33,32 @@ function Expected-Hash([string]$name) {
     return $null
 }
 
+function Download-File([string]$uri, [string]$outFile) {
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    if ($curl) {
+        & $curl.Source -L --fail --retry 3 -o $outFile $uri
+        if ($LASTEXITCODE -eq 0 -and (Test-Path $outFile)) { return }
+        if (Test-Path $outFile) { Remove-Item $outFile -Force }
+    }
+    Invoke-WebRequest -Uri $uri -OutFile $outFile -UseBasicParsing
+}
+
 function Expand-Xz([string]$src, [string]$dst) {
-    if (Get-Command tar -ErrorAction SilentlyContinue) {
-        tar -xf $src -C (Split-Path -Parent $dst)
-        if (Test-Path $dst) { return }
+    $dir = Split-Path -Parent $dst
+    $sevenZip = $null
+    if (Get-Command 7z -ErrorAction SilentlyContinue) { $sevenZip = (Get-Command 7z).Source }
+    if (-not $sevenZip) {
+        $sevenZip = @("$env:ProgramFiles\7-Zip\7z.exe", "${env:ProgramFiles(x86)}\7-Zip\7z.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
     }
-    if (Get-Command 7z -ErrorAction SilentlyContinue) {
-        & 7z x -y "-o$(Split-Path -Parent $dst)" $src | Out-Null
-        if (Test-Path $dst) { return }
-    }
-    $sevenZip = @("$env:ProgramFiles\7-Zip\7z.exe", "${env:ProgramFiles(x86)}\7-Zip\7z.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
     if ($sevenZip) {
-        & $sevenZip x -y "-o$(Split-Path -Parent $dst)" $src | Out-Null
+        & $sevenZip x -y -aoa "-o$dir" $src 2>$null | Out-Null
         if (Test-Path $dst) { return }
     }
-    throw "No xz/7-Zip decompressor found. Install 7-Zip (winget install 7zip.7zip) and retry."
+    if (Get-Command tar -ErrorAction SilentlyContinue) {
+        & tar -xf $src -C $dir 2>$null
+        if (Test-Path $dst) { return }
+    }
+    throw "No working xz/7-Zip decompressor found. Install 7-Zip (winget install 7zip.7zip) and retry."
 }
 
 if (Test-Path $imgPath) {
@@ -54,7 +66,7 @@ if (Test-Path $imgPath) {
 } else {
     if (-not (Test-Path $xzPath)) {
         Write-Host "  downloading $assetName ..."
-        Invoke-WebRequest -Uri $url -OutFile $xzPath -UseBasicParsing
+        Download-File $url $xzPath
     }
     $expected = Expected-Hash $assetName
     if ($expected) {

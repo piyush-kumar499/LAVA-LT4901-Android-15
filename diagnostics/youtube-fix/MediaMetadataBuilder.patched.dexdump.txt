@@ -1,0 +1,586 @@
+  Class descriptor  : 'Landroid/media/MediaMetadata$Builder;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'mBitmapDimensionLimit'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+      hiddenapi     : 0x0002 (BLOCKED)
+    #1              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'mBundle'
+      type          : 'Landroid/os/Bundle;'
+      access        : 0x0012 (PRIVATE FINAL)
+      hiddenapi     : 0x0003 (MAX-TARGET-O)
+  Direct methods    -
+    #0              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 16 16-bit code units
+4468b0:                                        |[4468b0] android.media.MediaMetadata$Builder.<init>:()V
+4468c0: 7010 83fb 0100                         |0000: invoke-direct {v1}, Ljava/lang/Object;.<init>:()V // method@fb83
+4468c6: 1400 ffff ff7f                         |0003: const v0, #float nan // #7fffffff
+4468cc: 5910 835c                              |0006: iput v0, v1, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+4468d0: 2200 f91b                              |0008: new-instance v0, Landroid/os/Bundle; // type@1bf9
+4468d4: 7010 b7ee 0000                         |000a: invoke-direct {v0}, Landroid/os/Bundle;.<init>:()V // method@eeb7
+4468da: 5b10 845c                              |000d: iput-object v0, v1, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+4468de: 0e00                                   |000f: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=758
+        0x0003 line=752
+        0x0008 line=759
+        0x000f line=760
+      locals        :
+        0x0000 - 0x0010 reg=1 this Landroid/media/MediaMetadata$Builder;
+
+    #1              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : '<init>'
+      type          : '(Landroid/media/MediaMetadata;)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 4
+      ins           : 2
+      outs          : 2
+      insns size    : 26 16-bit code units
+4468e0:                                        |[4468e0] android.media.MediaMetadata$Builder.<init>:(Landroid/media/MediaMetadata;)V
+4468f0: 7010 83fb 0200                         |0000: invoke-direct {v2}, Ljava/lang/Object;.<init>:()V // method@fb83
+4468f6: 1400 ffff ff7f                         |0003: const v0, #float nan // #7fffffff
+4468fc: 5920 835c                              |0006: iput v0, v2, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+446900: 2200 f91b                              |0008: new-instance v0, Landroid/os/Bundle; // type@1bf9
+446904: 7110 a5bc 0300                         |000a: invoke-static {v3}, Landroid/media/MediaMetadata;.-$$Nest$fgetmBundle:(Landroid/media/MediaMetadata;)Landroid/os/Bundle; // method@bca5
+44690a: 0c01                                   |000d: move-result-object v1
+44690c: 7020 b8ee 1000                         |000e: invoke-direct {v0, v1}, Landroid/os/Bundle;.<init>:(Landroid/os/Bundle;)V // method@eeb8
+446912: 5b20 845c                              |0011: iput-object v0, v2, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+446916: 7110 a4bc 0300                         |0013: invoke-static {v3}, Landroid/media/MediaMetadata;.-$$Nest$fgetmBitmapDimensionLimit:(Landroid/media/MediaMetadata;)I // method@bca4
+44691c: 0a03                                   |0016: move-result v3
+44691e: 5923 835c                              |0017: iput v3, v2, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+446922: 0e00                                   |0019: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=769
+        0x0003 line=752
+        0x0008 line=770
+        0x0013 line=771
+        0x0019 line=772
+      locals        :
+        0x0000 - 0x001a reg=2 this Landroid/media/MediaMetadata$Builder;
+        0x0000 - 0x001a reg=3 (null) Landroid/media/MediaMetadata;
+
+    #2              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'calculateSampleSize'
+      type          : '(IIII)I'
+      access        : 0x000a (PRIVATE STATIC)
+      hiddenapi     : 0x0002 (BLOCKED)
+      code          -
+      registers     : 6
+      ins           : 4
+      outs          : 2
+      insns size    : 31 16-bit code units
+446860:                                        |[446860] android.media.MediaMetadata$Builder.calculateSampleSize:(IIII)I
+446870: 0000                                   |0000: nop // spacer
+446872: 3642 0700                              |0001: if-gt v2, v4, 0008 // +0007
+446876: 3753 0300                              |0003: if-le v3, v5, 0006 // +0003
+44687a: 2803                                   |0005: goto 0008 // +0003
+44687c: 1212                                   |0006: const/4 v2, #int 1 // #1
+44687e: 2817                                   |0007: goto 001e // +0017
+446880: 8222                                   |0008: int-to-float v2, v2
+446882: 8244                                   |0009: int-to-float v4, v4
+446884: c942                                   |000a: div-float/2addr v2, v4
+446886: 8920                                   |000b: float-to-double v0, v2
+446888: 7120 69fb 1000                         |000c: invoke-static {v0, v1}, Ljava/lang/Math;.ceil:(D)D // method@fb69
+44688e: 0b00                                   |000f: move-result-wide v0
+446890: 8a02                                   |0010: double-to-int v2, v0
+446892: 8233                                   |0011: int-to-float v3, v3
+446894: 8254                                   |0012: int-to-float v4, v5
+446896: c943                                   |0013: div-float/2addr v3, v4
+446898: 8933                                   |0014: float-to-double v3, v3
+44689a: 7120 69fb 4300                         |0015: invoke-static {v3, v4}, Ljava/lang/Math;.ceil:(D)D // method@fb69
+4468a0: 0b03                                   |0018: move-result-wide v3
+4468a2: 8a33                                   |0019: double-to-int v3, v3
+4468a4: 7120 70fb 3200                         |001a: invoke-static {v2, v3}, Ljava/lang/Math;.max:(II)I // method@fb70
+4468aa: 0a02                                   |001d: move-result v2
+4468ac: 0f02                                   |001e: return v2
+      catches       : (none)
+      positions     :
+        0x0000 line=1007
+        0x0001 line=1008
+        0x0008 line=1009
+        0x0011 line=1010
+        0x001a line=1011
+        0x001e line=1013
+      locals        :
+        0x0000 - 0x001f reg=2 (null) I
+        0x0000 - 0x001f reg=3 (null) I
+        0x0000 - 0x001f reg=4 (null) I
+        0x0000 - 0x001f reg=5 (null) I
+
+    #3              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'scaleBitmap'
+      type          : '(Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;'
+      access        : 0x0002 (PRIVATE)
+      hiddenapi     : 0x0003 (MAX-TARGET-O)
+      code          -
+      registers     : 6
+      ins           : 3
+      outs          : 4
+      insns size    : 64 16-bit code units
+4463f8:                                        |[4463f8] android.media.MediaMetadata$Builder.scaleBitmap:(Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
+446408: 3904 0400                              |0000: if-nez v4, 0004 // +0004
+44640c: 1204                                   |0002: const/4 v4, #int 0 // #0
+44640e: 1104                                   |0003: return-object v4
+446410: 6e10 4401 0400                         |0004: invoke-virtual {v4}, Landroid/graphics/Bitmap;.getWidth:()I // method@0144
+446416: 0a00                                   |0007: move-result v0
+446418: 6e10 4301 0400                         |0008: invoke-virtual {v4}, Landroid/graphics/Bitmap;.getHeight:()I // method@0143
+44641e: 0a01                                   |000b: move-result v1
+446420: 3650 0500                              |000c: if-gt v0, v5, 0011 // +0005
+446424: 3651 0300                              |000e: if-gt v1, v5, 0011 // +0003
+446428: 1104                                   |0010: return-object v4
+44642a: 7140 9cbc 1055                         |0011: invoke-static {v0, v1, v5, v5}, Landroid/media/MediaMetadata$Builder;.calculateSampleSize:(IIII)I // method@bc9c
+446430: 0a02                                   |0014: move-result v2
+446432: b320                                   |0015: div-int/2addr v0, v2
+446434: b321                                   |0016: div-int/2addr v1, v2
+446436: 3750 0300                              |0017: if-le v0, v5, 001a // +0003
+44643a: 0150                                   |0019: move v0, v5
+44643c: 3751 0300                              |001a: if-le v1, v5, 001d // +0003
+446440: 2802                                   |001c: goto 001e // +0002
+446442: 0115                                   |001d: move v5, v1
+446444: 1211                                   |001e: const/4 v1, #int 1 // #1
+446446: 7140 3f01 0415                         |001f: invoke-static {v4, v0, v5, v1}, Landroid/graphics/Bitmap;.createScaledBitmap:(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap; // method@013f
+44644c: 0c05                                   |0022: move-result-object v5
+44644e: 2200 4b1e                              |0023: new-instance v0, Ljava/io/ByteArrayOutputStream; // type@1e4b
+446452: 7010 a3fa 0000                         |0025: invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;.<init>:()V // method@faa3
+446458: 6201 3500                              |0028: sget-object v1, Landroid/graphics/Bitmap$CompressFormat;.WEBP_LOSSLESS:Landroid/graphics/Bitmap$CompressFormat; // field@0035
+44645c: 1302 5a00                              |002a: const/16 v2, #int 90 // #5a
+446460: 6e40 3901 1502                         |002c: invoke-virtual {v5, v1, v2, v0}, Landroid/graphics/Bitmap;.compress:(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z // method@0139
+446466: 6e10 a6fa 0000                         |002f: invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;.toByteArray:()[B // method@faa6
+44646c: 0c00                                   |0032: move-result-object v0
+44646e: 1201                                   |0033: const/4 v1, #int 0 // #0
+446470: 2102                                   |0034: array-length v2, v0
+446472: 7130 4601 1002                         |0035: invoke-static {v0, v1, v2}, Landroid/graphics/BitmapFactory;.decodeByteArray:([BII)Landroid/graphics/Bitmap; // method@0146
+446478: 0c00                                   |0038: move-result-object v0
+44647a: 6e10 4501 0500                         |0039: invoke-virtual {v5}, Landroid/graphics/Bitmap;.recycle:()V // method@0145
+446480: 0000                                   |003c: nop // spacer
+446482: 0000                                   |003d: nop // spacer
+446484: 0000                                   |003e: nop // spacer
+446486: 1100                                   |003f: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=979
+        0x0002 line=980
+        0x0004 line=982
+        0x0008 line=983
+        0x000c line=984
+        0x0010 line=985
+        0x0011 line=987
+        0x0015 line=988
+        0x0016 line=989
+        0x0017 line=990
+        0x0019 line=991
+        0x001a line=993
+        0x001c line=994
+        0x001d line=993
+        0x001e line=996
+        0x0023 line=997
+        0x0028 line=998
+        0x002f line=999
+        0x0033 line=1000
+        0x0039 line=1001
+        0x003c line=1002
+        0x003f line=1003
+      locals        :
+        0x0000 - 0x0040 reg=3 this Landroid/media/MediaMetadata$Builder;
+        0x0000 - 0x0040 reg=4 (null) Landroid/graphics/Bitmap;
+        0x0000 - 0x0040 reg=5 (null) I
+
+  Virtual methods   -
+    #0              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'build'
+      type          : '()Landroid/media/MediaMetadata;'
+      access        : 0x0001 (PUBLIC)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 6
+      ins           : 1
+      outs          : 4
+      insns size    : 78 16-bit code units
+446488:                                        |[446488] android.media.MediaMetadata$Builder.build:()Landroid/media/MediaMetadata;
+446498: 5250 835c                              |0000: iget v0, v5, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+44649c: 1401 ffff ff7f                         |0002: const v1, #float nan // #7fffffff
+4464a2: 3210 3e00                              |0005: if-eq v0, v1, 0043 // +003e
+4464a6: 5450 845c                              |0007: iget-object v0, v5, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+4464aa: 6e10 ccee 0000                         |0009: invoke-virtual {v0}, Landroid/os/Bundle;.keySet:()Ljava/util/Set; // method@eecc
+4464b0: 0c00                                   |000c: move-result-object v0
+4464b2: 7210 acfd 0000                         |000d: invoke-interface {v0}, Ljava/util/Set;.iterator:()Ljava/util/Iterator; // method@fdac
+4464b8: 0c00                                   |0010: move-result-object v0
+4464ba: 7210 36fd 0000                         |0011: invoke-interface {v0}, Ljava/util/Iterator;.hasNext:()Z // method@fd36
+4464c0: 0a01                                   |0014: move-result v1
+4464c2: 3801 2e00                              |0015: if-eqz v1, 0043 // +002e
+4464c6: 7210 37fd 0000                         |0017: invoke-interface {v0}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@fd37
+4464cc: 0c01                                   |001a: move-result-object v1
+4464ce: 1f01 901e                              |001b: check-cast v1, Ljava/lang/String; // type@1e90
+4464d2: 5452 845c                              |001d: iget-object v2, v5, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+4464d6: 6e20 bdee 1200                         |001f: invoke-virtual {v2, v1}, Landroid/os/Bundle;.get:(Ljava/lang/String;)Ljava/lang/Object; // method@eebd
+4464dc: 0c02                                   |0022: move-result-object v2
+4464de: 2023 8f00                              |0023: instance-of v3, v2, Landroid/graphics/Bitmap; // type@008f
+4464e2: 3803 1d00                              |0025: if-eqz v3, 0042 // +001d
+4464e6: 1f02 8f00                              |0027: check-cast v2, Landroid/graphics/Bitmap; // type@008f
+4464ea: 6e10 4301 0200                         |0029: invoke-virtual {v2}, Landroid/graphics/Bitmap;.getHeight:()I // method@0143
+4464f0: 0a03                                   |002c: move-result v3
+4464f2: 5254 835c                              |002d: iget v4, v5, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+4464f6: 3643 0a00                              |002f: if-gt v3, v4, 0039 // +000a
+4464fa: 6e10 4401 0200                         |0031: invoke-virtual {v2}, Landroid/graphics/Bitmap;.getWidth:()I // method@0144
+446500: 0a03                                   |0034: move-result v3
+446502: 5254 835c                              |0035: iget v4, v5, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+446506: 3743 0b00                              |0037: if-le v3, v4, 0042 // +000b
+44650a: 5253 835c                              |0039: iget v3, v5, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+44650e: 7030 a2bc 2503                         |003b: invoke-direct {v5, v2, v3}, Landroid/media/MediaMetadata$Builder;.scaleBitmap:(Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap; // method@bca2
+446514: 0c02                                   |003e: move-result-object v2
+446516: 6e30 9dbc 1502                         |003f: invoke-virtual {v5, v1, v2}, Landroid/media/MediaMetadata$Builder;.putBitmap:(Ljava/lang/String;Landroid/graphics/Bitmap;)Landroid/media/MediaMetadata$Builder; // method@bc9d
+44651c: 28cf                                   |0042: goto 0011 // -0031
+44651e: 2200 df14                              |0043: new-instance v0, Landroid/media/MediaMetadata; // type@14df
+446522: 5451 845c                              |0045: iget-object v1, v5, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+446526: 5252 835c                              |0047: iget v2, v5, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+44652a: 1203                                   |0049: const/4 v3, #int 0 // #0
+44652c: 7040 a9bc 1032                         |004a: invoke-direct {v0, v1, v2, v3}, Landroid/media/MediaMetadata;.<init>:(Landroid/os/Bundle;ILandroid/media/MediaMetadata-IA;)V // method@bca9
+446532: 1100                                   |004d: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=963
+        0x0007 line=964
+        0x001d line=965
+        0x0023 line=966
+        0x0027 line=967
+        0x0029 line=968
+        0x0031 line=969
+        0x0039 line=970
+        0x0042 line=973
+        0x0043 line=975
+      locals        :
+        0x0000 - 0x004e reg=5 this Landroid/media/MediaMetadata$Builder;
+
+    #1              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'putBitmap'
+      type          : '(Ljava/lang/String;Landroid/graphics/Bitmap;)Landroid/media/MediaMetadata$Builder;'
+      access        : 0x0001 (PUBLIC)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 5
+      ins           : 3
+      outs          : 3
+      insns size    : 65 16-bit code units
+446534:                                        |[446534] android.media.MediaMetadata$Builder.putBitmap:(Ljava/lang/String;Landroid/graphics/Bitmap;)Landroid/media/MediaMetadata$Builder;
+446544: 7100 a6bc 0000                         |0000: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+44654a: 0c00                                   |0003: move-result-object v0
+44654c: 6e20 fef6 3000                         |0004: invoke-virtual {v0, v3}, Landroid/util/ArrayMap;.containsKey:(Ljava/lang/Object;)Z // method@f6fe
+446552: 0a00                                   |0007: move-result v0
+446554: 3800 3300                              |0008: if-eqz v0, 003b // +0033
+446558: 7100 a6bc 0000                         |000a: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+44655e: 0c00                                   |000d: move-result-object v0
+446560: 6e20 01f7 3000                         |000e: invoke-virtual {v0, v3}, Landroid/util/ArrayMap;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@f701
+446566: 0c00                                   |0011: move-result-object v0
+446568: 1f00 7e1e                              |0012: check-cast v0, Ljava/lang/Integer; // type@1e7e
+44656c: 6e10 50fb 0000                         |0014: invoke-virtual {v0}, Ljava/lang/Integer;.intValue:()I // method@fb50
+446572: 0a00                                   |0017: move-result v0
+446574: 1221                                   |0018: const/4 v1, #int 2 // #2
+446576: 3310 0300                              |0019: if-ne v0, v1, 001c // +0003
+44657a: 2820                                   |001b: goto 003b // +0020
+44657c: 2204 791e                              |001c: new-instance v4, Ljava/lang/IllegalArgumentException; // type@1e79
+446580: 2200 921e                              |001e: new-instance v0, Ljava/lang/StringBuilder; // type@1e92
+446584: 7010 d8fb 0000                         |0020: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@fbd8
+44658a: 1a01 6c79                              |0023: const-string v1, "The " // string@796c
+44658e: 6e20 e2fb 1000                         |0025: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+446594: 0c00                                   |0028: move-result-object v0
+446596: 6e20 e2fb 3000                         |0029: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+44659c: 0c03                                   |002c: move-result-object v3
+44659e: 1a00 2d01                              |002d: const-string v0, " key cannot be used to put a Bitmap" // string@012d
+4465a2: 6e20 e2fb 0300                         |002f: invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+4465a8: 0c03                                   |0032: move-result-object v3
+4465aa: 6e10 eafb 0300                         |0033: invoke-virtual {v3}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@fbea
+4465b0: 0c03                                   |0036: move-result-object v3
+4465b2: 7020 43fb 3400                         |0037: invoke-direct {v4, v3}, Ljava/lang/IllegalArgumentException;.<init>:(Ljava/lang/String;)V // method@fb43
+4465b8: 2704                                   |003a: throw v4
+4465ba: 5420 845c                              |003b: iget-object v0, v2, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+4465be: 6e30 d7ee 3004                         |003d: invoke-virtual {v0, v3, v4}, Landroid/os/Bundle;.putParcelable:(Ljava/lang/String;Landroid/os/Parcelable;)V // method@eed7
+4465c4: 1102                                   |0040: return-object v2
+      catches       : (none)
+      positions     :
+        0x0000 line=924
+        0x000a line=925
+        0x001c line=926
+        0x003b line=930
+        0x0040 line=931
+      locals        :
+        0x0000 - 0x0041 reg=2 this Landroid/media/MediaMetadata$Builder;
+        0x0000 - 0x0041 reg=3 (null) Ljava/lang/String;
+        0x0000 - 0x0041 reg=4 (null) Landroid/graphics/Bitmap;
+
+    #2              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'putLong'
+      type          : '(Ljava/lang/String;J)Landroid/media/MediaMetadata$Builder;'
+      access        : 0x0001 (PUBLIC)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 5
+      ins           : 4
+      outs          : 4
+      insns size    : 64 16-bit code units
+4465c8:                                        |[4465c8] android.media.MediaMetadata$Builder.putLong:(Ljava/lang/String;J)Landroid/media/MediaMetadata$Builder;
+4465d8: 7100 a6bc 0000                         |0000: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+4465de: 0c00                                   |0003: move-result-object v0
+4465e0: 6e20 fef6 2000                         |0004: invoke-virtual {v0, v2}, Landroid/util/ArrayMap;.containsKey:(Ljava/lang/Object;)Z // method@f6fe
+4465e6: 0a00                                   |0007: move-result v0
+4465e8: 3800 3200                              |0008: if-eqz v0, 003a // +0032
+4465ec: 7100 a6bc 0000                         |000a: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+4465f2: 0c00                                   |000d: move-result-object v0
+4465f4: 6e20 01f7 2000                         |000e: invoke-virtual {v0, v2}, Landroid/util/ArrayMap;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@f701
+4465fa: 0c00                                   |0011: move-result-object v0
+4465fc: 1f00 7e1e                              |0012: check-cast v0, Ljava/lang/Integer; // type@1e7e
+446600: 6e10 50fb 0000                         |0014: invoke-virtual {v0}, Ljava/lang/Integer;.intValue:()I // method@fb50
+446606: 0a00                                   |0017: move-result v0
+446608: 3900 0300                              |0018: if-nez v0, 001b // +0003
+44660c: 2820                                   |001a: goto 003a // +0020
+44660e: 2203 791e                              |001b: new-instance v3, Ljava/lang/IllegalArgumentException; // type@1e79
+446612: 2204 921e                              |001d: new-instance v4, Ljava/lang/StringBuilder; // type@1e92
+446616: 7010 d8fb 0400                         |001f: invoke-direct {v4}, Ljava/lang/StringBuilder;.<init>:()V // method@fbd8
+44661c: 1a00 6c79                              |0022: const-string v0, "The " // string@796c
+446620: 6e20 e2fb 0400                         |0024: invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+446626: 0c04                                   |0027: move-result-object v4
+446628: 6e20 e2fb 2400                         |0028: invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+44662e: 0c02                                   |002b: move-result-object v2
+446630: 1a04 3301                              |002c: const-string v4, " key cannot be used to put a long" // string@0133
+446634: 6e20 e2fb 4200                         |002e: invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+44663a: 0c02                                   |0031: move-result-object v2
+44663c: 6e10 eafb 0200                         |0032: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@fbea
+446642: 0c02                                   |0035: move-result-object v2
+446644: 7020 43fb 2300                         |0036: invoke-direct {v3, v2}, Ljava/lang/IllegalArgumentException;.<init>:(Ljava/lang/String;)V // method@fb43
+44664a: 2703                                   |0039: throw v3
+44664c: 5410 845c                              |003a: iget-object v0, v1, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+446650: 6e40 d6ee 2043                         |003c: invoke-virtual {v0, v2, v3, v4}, Landroid/os/Bundle;.putLong:(Ljava/lang/String;J)V // method@eed6
+446656: 1101                                   |003f: return-object v1
+      catches       : (none)
+      positions     :
+        0x0000 line=870
+        0x000a line=871
+        0x001b line=872
+        0x003a line=876
+        0x003f line=877
+      locals        :
+        0x0000 - 0x0040 reg=1 this Landroid/media/MediaMetadata$Builder;
+        0x0000 - 0x0040 reg=2 (null) Ljava/lang/String;
+        0x0000 - 0x0040 reg=3 (null) J
+
+    #3              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'putRating'
+      type          : '(Ljava/lang/String;Landroid/media/Rating;)Landroid/media/MediaMetadata$Builder;'
+      access        : 0x0001 (PUBLIC)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 5
+      ins           : 3
+      outs          : 3
+      insns size    : 65 16-bit code units
+446658:                                        |[446658] android.media.MediaMetadata$Builder.putRating:(Ljava/lang/String;Landroid/media/Rating;)Landroid/media/MediaMetadata$Builder;
+446668: 7100 a6bc 0000                         |0000: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+44666e: 0c00                                   |0003: move-result-object v0
+446670: 6e20 fef6 3000                         |0004: invoke-virtual {v0, v3}, Landroid/util/ArrayMap;.containsKey:(Ljava/lang/Object;)Z // method@f6fe
+446676: 0a00                                   |0007: move-result v0
+446678: 3800 3300                              |0008: if-eqz v0, 003b // +0033
+44667c: 7100 a6bc 0000                         |000a: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+446682: 0c00                                   |000d: move-result-object v0
+446684: 6e20 01f7 3000                         |000e: invoke-virtual {v0, v3}, Landroid/util/ArrayMap;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@f701
+44668a: 0c00                                   |0011: move-result-object v0
+44668c: 1f00 7e1e                              |0012: check-cast v0, Ljava/lang/Integer; // type@1e7e
+446690: 6e10 50fb 0000                         |0014: invoke-virtual {v0}, Ljava/lang/Integer;.intValue:()I // method@fb50
+446696: 0a00                                   |0017: move-result v0
+446698: 1231                                   |0018: const/4 v1, #int 3 // #3
+44669a: 3310 0300                              |0019: if-ne v0, v1, 001c // +0003
+44669e: 2820                                   |001b: goto 003b // +0020
+4466a0: 2204 791e                              |001c: new-instance v4, Ljava/lang/IllegalArgumentException; // type@1e79
+4466a4: 2200 921e                              |001e: new-instance v0, Ljava/lang/StringBuilder; // type@1e92
+4466a8: 7010 d8fb 0000                         |0020: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@fbd8
+4466ae: 1a01 6c79                              |0023: const-string v1, "The " // string@796c
+4466b2: 6e20 e2fb 1000                         |0025: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+4466b8: 0c00                                   |0028: move-result-object v0
+4466ba: 6e20 e2fb 3000                         |0029: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+4466c0: 0c03                                   |002c: move-result-object v3
+4466c2: 1a00 3101                              |002d: const-string v0, " key cannot be used to put a Rating" // string@0131
+4466c6: 6e20 e2fb 0300                         |002f: invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+4466cc: 0c03                                   |0032: move-result-object v3
+4466ce: 6e10 eafb 0300                         |0033: invoke-virtual {v3}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@fbea
+4466d4: 0c03                                   |0036: move-result-object v3
+4466d6: 7020 43fb 3400                         |0037: invoke-direct {v4, v3}, Ljava/lang/IllegalArgumentException;.<init>:(Ljava/lang/String;)V // method@fb43
+4466dc: 2704                                   |003a: throw v4
+4466de: 5420 845c                              |003b: iget-object v0, v2, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+4466e2: 6e30 d7ee 3004                         |003d: invoke-virtual {v0, v3, v4}, Landroid/os/Bundle;.putParcelable:(Ljava/lang/String;Landroid/os/Parcelable;)V // method@eed7
+4466e8: 1102                                   |0040: return-object v2
+      catches       : (none)
+      positions     :
+        0x0000 line=894
+        0x000a line=895
+        0x001c line=896
+        0x003b line=900
+        0x0040 line=901
+      locals        :
+        0x0000 - 0x0041 reg=2 this Landroid/media/MediaMetadata$Builder;
+        0x0000 - 0x0041 reg=3 (null) Ljava/lang/String;
+        0x0000 - 0x0041 reg=4 (null) Landroid/media/Rating;
+
+    #4              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'putString'
+      type          : '(Ljava/lang/String;Ljava/lang/String;)Landroid/media/MediaMetadata$Builder;'
+      access        : 0x0001 (PUBLIC)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 5
+      ins           : 3
+      outs          : 3
+      insns size    : 65 16-bit code units
+4466ec:                                        |[4466ec] android.media.MediaMetadata$Builder.putString:(Ljava/lang/String;Ljava/lang/String;)Landroid/media/MediaMetadata$Builder;
+4466fc: 7100 a6bc 0000                         |0000: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+446702: 0c00                                   |0003: move-result-object v0
+446704: 6e20 fef6 3000                         |0004: invoke-virtual {v0, v3}, Landroid/util/ArrayMap;.containsKey:(Ljava/lang/Object;)Z // method@f6fe
+44670a: 0a00                                   |0007: move-result v0
+44670c: 3800 3300                              |0008: if-eqz v0, 003b // +0033
+446710: 7100 a6bc 0000                         |000a: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+446716: 0c00                                   |000d: move-result-object v0
+446718: 6e20 01f7 3000                         |000e: invoke-virtual {v0, v3}, Landroid/util/ArrayMap;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@f701
+44671e: 0c00                                   |0011: move-result-object v0
+446720: 1f00 7e1e                              |0012: check-cast v0, Ljava/lang/Integer; // type@1e7e
+446724: 6e10 50fb 0000                         |0014: invoke-virtual {v0}, Ljava/lang/Integer;.intValue:()I // method@fb50
+44672a: 0a00                                   |0017: move-result v0
+44672c: 1211                                   |0018: const/4 v1, #int 1 // #1
+44672e: 3310 0300                              |0019: if-ne v0, v1, 001c // +0003
+446732: 2820                                   |001b: goto 003b // +0020
+446734: 2204 791e                              |001c: new-instance v4, Ljava/lang/IllegalArgumentException; // type@1e79
+446738: 2200 921e                              |001e: new-instance v0, Ljava/lang/StringBuilder; // type@1e92
+44673c: 7010 d8fb 0000                         |0020: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@fbd8
+446742: 1a01 6c79                              |0023: const-string v1, "The " // string@796c
+446746: 6e20 e2fb 1000                         |0025: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+44674c: 0c00                                   |0028: move-result-object v0
+44674e: 6e20 e2fb 3000                         |0029: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+446754: 0c03                                   |002c: move-result-object v3
+446756: 1a00 3201                              |002d: const-string v0, " key cannot be used to put a String" // string@0132
+44675a: 6e20 e2fb 0300                         |002f: invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+446760: 0c03                                   |0032: move-result-object v3
+446762: 6e10 eafb 0300                         |0033: invoke-virtual {v3}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@fbea
+446768: 0c03                                   |0036: move-result-object v3
+44676a: 7020 43fb 3400                         |0037: invoke-direct {v4, v3}, Ljava/lang/IllegalArgumentException;.<init>:(Ljava/lang/String;)V // method@fb43
+446770: 2704                                   |003a: throw v4
+446772: 5420 845c                              |003b: iget-object v0, v2, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+446776: 6e30 d3ee 3004                         |003d: invoke-virtual {v0, v3, v4}, Landroid/os/Bundle;.putCharSequence:(Ljava/lang/String;Ljava/lang/CharSequence;)V // method@eed3
+44677c: 1102                                   |0040: return-object v2
+      catches       : (none)
+      positions     :
+        0x0000 line=843
+        0x000a line=844
+        0x001c line=845
+        0x003b line=849
+        0x0040 line=850
+      locals        :
+        0x0000 - 0x0041 reg=2 this Landroid/media/MediaMetadata$Builder;
+        0x0000 - 0x0041 reg=3 (null) Ljava/lang/String;
+        0x0000 - 0x0041 reg=4 (null) Ljava/lang/String;
+
+    #5              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'putText'
+      type          : '(Ljava/lang/String;Ljava/lang/CharSequence;)Landroid/media/MediaMetadata$Builder;'
+      access        : 0x0001 (PUBLIC)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 5
+      ins           : 3
+      outs          : 3
+      insns size    : 65 16-bit code units
+446780:                                        |[446780] android.media.MediaMetadata$Builder.putText:(Ljava/lang/String;Ljava/lang/CharSequence;)Landroid/media/MediaMetadata$Builder;
+446790: 7100 a6bc 0000                         |0000: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+446796: 0c00                                   |0003: move-result-object v0
+446798: 6e20 fef6 3000                         |0004: invoke-virtual {v0, v3}, Landroid/util/ArrayMap;.containsKey:(Ljava/lang/Object;)Z // method@f6fe
+44679e: 0a00                                   |0007: move-result v0
+4467a0: 3800 3300                              |0008: if-eqz v0, 003b // +0033
+4467a4: 7100 a6bc 0000                         |000a: invoke-static {}, Landroid/media/MediaMetadata;.-$$Nest$sfgetMETADATA_KEYS_TYPE:()Landroid/util/ArrayMap; // method@bca6
+4467aa: 0c00                                   |000d: move-result-object v0
+4467ac: 6e20 01f7 3000                         |000e: invoke-virtual {v0, v3}, Landroid/util/ArrayMap;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@f701
+4467b2: 0c00                                   |0011: move-result-object v0
+4467b4: 1f00 7e1e                              |0012: check-cast v0, Ljava/lang/Integer; // type@1e7e
+4467b8: 6e10 50fb 0000                         |0014: invoke-virtual {v0}, Ljava/lang/Integer;.intValue:()I // method@fb50
+4467be: 0a00                                   |0017: move-result v0
+4467c0: 1211                                   |0018: const/4 v1, #int 1 // #1
+4467c2: 3310 0300                              |0019: if-ne v0, v1, 001c // +0003
+4467c6: 2820                                   |001b: goto 003b // +0020
+4467c8: 2204 791e                              |001c: new-instance v4, Ljava/lang/IllegalArgumentException; // type@1e79
+4467cc: 2200 921e                              |001e: new-instance v0, Ljava/lang/StringBuilder; // type@1e92
+4467d0: 7010 d8fb 0000                         |0020: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@fbd8
+4467d6: 1a01 6c79                              |0023: const-string v1, "The " // string@796c
+4467da: 6e20 e2fb 1000                         |0025: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+4467e0: 0c00                                   |0028: move-result-object v0
+4467e2: 6e20 e2fb 3000                         |0029: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+4467e8: 0c03                                   |002c: move-result-object v3
+4467ea: 1a00 2e01                              |002d: const-string v0, " key cannot be used to put a CharSequence" // string@012e
+4467ee: 6e20 e2fb 0300                         |002f: invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+4467f4: 0c03                                   |0032: move-result-object v3
+4467f6: 6e10 eafb 0300                         |0033: invoke-virtual {v3}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@fbea
+4467fc: 0c03                                   |0036: move-result-object v3
+4467fe: 7020 43fb 3400                         |0037: invoke-direct {v4, v3}, Ljava/lang/IllegalArgumentException;.<init>:(Ljava/lang/String;)V // method@fb43
+446804: 2704                                   |003a: throw v4
+446806: 5420 845c                              |003b: iget-object v0, v2, Landroid/media/MediaMetadata$Builder;.mBundle:Landroid/os/Bundle; // field@5c84
+44680a: 6e30 d3ee 3004                         |003d: invoke-virtual {v0, v3, v4}, Landroid/os/Bundle;.putCharSequence:(Ljava/lang/String;Ljava/lang/CharSequence;)V // method@eed3
+446810: 1102                                   |0040: return-object v2
+      catches       : (none)
+      positions     :
+        0x0000 line=801
+        0x000a line=802
+        0x001c line=803
+        0x003b line=807
+        0x0040 line=808
+      locals        :
+        0x0000 - 0x0041 reg=2 this Landroid/media/MediaMetadata$Builder;
+        0x0000 - 0x0041 reg=3 (null) Ljava/lang/String;
+        0x0000 - 0x0041 reg=4 (null) Ljava/lang/CharSequence;
+
+    #6              : (in Landroid/media/MediaMetadata$Builder;)
+      name          : 'setBitmapDimensionLimit'
+      type          : '(I)Landroid/media/MediaMetadata$Builder;'
+      access        : 0x0001 (PUBLIC)
+      hiddenapi     : 0x0020 (SDK,TEST-API)
+      code          -
+      registers     : 4
+      ins           : 2
+      outs          : 2
+      insns size    : 30 16-bit code units
+446814:                                        |[446814] android.media.MediaMetadata$Builder.setBitmapDimensionLimit:(I)Landroid/media/MediaMetadata$Builder;
+446824: 3d03 0500                              |0000: if-lez v3, 0005 // +0005
+446828: 5923 835c                              |0002: iput v3, v2, Landroid/media/MediaMetadata$Builder;.mBitmapDimensionLimit:I // field@5c83
+44682c: 2819                                   |0004: goto 001d // +0019
+44682e: 2200 921e                              |0005: new-instance v0, Ljava/lang/StringBuilder; // type@1e92
+446832: 7010 d8fb 0000                         |0007: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@fbd8
+446838: 1a01 c2c8                              |000a: const-string v1, "setBitmapDimensionLimit(): Ignoring non-positive bitmapDimensionLimit: " // string@c8c2
+44683c: 6e20 e2fb 1000                         |000c: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@fbe2
+446842: 0c00                                   |000f: move-result-object v0
+446844: 6e20 defb 3000                         |0010: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@fbde
+44684a: 0c03                                   |0013: move-result-object v3
+44684c: 6e10 eafb 0300                         |0014: invoke-virtual {v3}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@fbea
+446852: 0c03                                   |0017: move-result-object v3
+446854: 1a00 2357                              |0018: const-string v0, "MediaMetadata" // string@5723
+446858: 7120 35f7 3000                         |001a: invoke-static {v0, v3}, Landroid/util/Log;.w:(Ljava/lang/String;Ljava/lang/String;)I // method@f735
+44685e: 1102                                   |001d: return-object v2
+      catches       : (none)
+      positions     :
+        0x0000 line=948
+        0x0002 line=949
+        0x0005 line=951
+        0x001d line=954
+      locals        :
+        0x0000 - 0x001e reg=2 this Landroid/media/MediaMetadata$Builder;
+        0x0000 - 0x001e reg=3 (null) I
+
+  source_file_idx   : 22308 (MediaMetadata.java)

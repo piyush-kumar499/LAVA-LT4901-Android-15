@@ -1,0 +1,16 @@
+=== T0 (after fix, playing) Tue Dec 29 01:10:56 IST 2026 ===
+Media button session is com.google.android.youtube/YouTube playerlib/6 (userId=0)
+YouTube playerlib com.google.android.youtube/YouTube playerlib/6 (userId=0)
+state=PlaybackState {state=PLAYING(3), position=3984, buffered position=0, speed=1.0, updated=154367, actions=8615, custom actions=[], active item id=-1, error=null}
+metadata: size=6, description=Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film, Blender, Blender
+metadata: size=0, description=null, null, null
+proc: u0_a505       5162  1454   43248872 486996 0                   0 S com.google.android.youtube
+crash_buffer_lines=0 youtube_fatal_lines=0
+=== T+45s (still same playback) Tue Dec 29 01:11:41 IST 2026 ===
+Media button session is com.google.android.youtube/YouTube playerlib/6 (userId=0)
+YouTube playerlib com.google.android.youtube/YouTube playerlib/6 (userId=0)
+state=PlaybackState {state=PLAYING(3), position=3984, buffered position=0, speed=1.0, updated=154367, actions=8615, custom actions=[], active item id=-1, error=null}
+metadata: size=6, description=Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film, Blender, Blender
+metadata: size=0, description=null, null, null
+proc: u0_a505       5162  1454   43284040 512828 0                   0 S com.google.android.youtube
+crash_buffer_lines=0 youtube_fatal_lines=0

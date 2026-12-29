@@ -1,0 +1,30 @@
+=== e2fsck -fn ===
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/: 9157/9408 files (0.5% non-contiguous), 861928/896317 blocks
+e2fsck exit=0
+=== stat framework.jar (patched image) ===
+Inode: 1681   Type: regular    Mode:  0644   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 42166005
+Links: 1   Blockcount: 82360
+Fragment:  Address: 0    Number: 0    Size: 0
+  security.selinux (26) = "u:object_r:system_file:s0\000"
+(0-10294):147028-157322
+=== stat fsv_meta (patched image) ===
+Inode: 1682   Type: regular    Mode:  0644   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 339968
+Links: 1   Blockcount: 664
+Fragment:  Address: 0    Number: 0    Size: 0
+  security.selinux (26) = "u:object_r:system_file:s0\000"
+(0-82):157323-157405
+=== block diff old vs new (4KiB) ===
+different 4KiB blocks: 8
+block numbers: [149301, 150396, 157322, 157323, 157324, 157342, 157351, 157405] 
+ranges: [[149301, 149301], [150396, 150396], [157322, 157324], [157342, 157342], [157351, 157351], [157405, 157405]]
+=== extract patched classes2.dex for dexdump ===
+extracted classes2.dex 8452880
+copied patched artifacts to temp
